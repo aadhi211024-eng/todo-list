@@ -1,0 +1,162 @@
+<div class="todo-container">
+
+  <!-- Title -->
+  <h2 class="title">📝 Todo List</h2>
+
+
+  <!-- Add Task -->
+  <div class="add-task">
+
+    <input
+  type="text"
+  placeholder="Enter task..."
+  [(ngModel)]="taskInput"
+  (keyup.enter)="addTask()">
+
+    <button (click)="addTask()">
+      Add
+    </button>
+
+  </div>
+
+
+  <!-- History Button -->
+  <div class="history-container">
+  <button routerLink="/history" class="history-btn">
+    View Todo History
+  </button>
+</div>
+
+
+
+  <!-- Tabs -->
+  <div class="task-buttons">
+
+    <!-- Pending -->
+    <button
+      class="tab-btn"
+      [class.active]="activeTab === 'pending'"
+      (click)="activeTab = 'pending'">
+
+      Pending Tasks
+
+      <span class="badge" *ngIf="tasks.length > 0">
+        {{tasks.length}}
+      </span>
+
+    </button>
+
+
+    <!-- Completed -->
+    <button
+      class="tab-btn"
+      [class.active]="activeTab === 'completed'"
+      (click)="activeTab = 'completed'">
+
+      Completed Tasks
+
+      <span class="badge completed-badge" *ngIf="completedTasks.length > 0">
+        {{completedTasks.length}}
+      </span>
+
+    </button>
+
+  </div>
+
+
+
+  <!-- Tab Content -->
+  <div class="task-content">
+
+    <!-- Pending Tasks -->
+    <div *ngIf="activeTab === 'pending'" class="table-card">
+
+      <h3>Pending Tasks</h3>
+
+      <table *ngIf="tasks.length > 0">
+
+        <thead>
+          <tr>
+            <th>Done</th>
+            <th>Task</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let task of tasks; let i=index">
+
+            <td>
+              <input
+                type="checkbox"
+                (change)="completeTask(i)">
+            </td>
+
+            <td>
+              {{task.name}}
+            </td>
+
+          </tr>
+        </tbody>
+
+      </table>
+
+      <p *ngIf="tasks.length === 0">
+        No pending tasks
+      </p>
+
+    </div>
+
+
+
+    <!-- Completed Tasks -->
+    <div *ngIf="activeTab === 'completed'" class="table-card">
+
+      <h3>Completed Tasks</h3>
+
+      <table *ngIf="completedTasks.length > 0">
+
+        <thead>
+          <tr>
+            <th>Withdraw</th>
+            <th>Task</th>
+            <th>Delete</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let task of completedTasks; let i=index">
+
+            <td>
+              <input
+                type="checkbox"
+                (change)="withdrawTask(i)">
+            </td>
+
+            <td class="done">
+              ✔ {{task.name}}
+            </td>
+
+            <td>
+              <button
+                class="delete-btn"
+                (click)="deleteTask(i)">
+                Delete
+              </button>
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+      <p *ngIf="completedTasks.length === 0">
+        No completed tasks
+      </p>
+
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,59 @@
+<div class="history-wrapper">
+
+  <div class="history-container">
+
+    <!-- No History Popup -->
+    <div *ngIf="showNoHistoryCard" class="popup-card">
+      No History Available
+    </div>
+
+    <h2 class="title">Todo History</h2>
+
+    <!-- Date Filter -->
+    <div class="controls">
+      <label>Select Date</label>
+      <input 
+        type="date"
+        [(ngModel)]="selectedDate"
+        (change)="filterByDate()">
+    </div>
+
+    <!-- Table Header -->
+    <div class="table-header">
+      <div>Date</div>
+      <div>Task</div>
+      <div>Status</div>
+    </div>
+
+    <!-- Virtual Scroll -->
+    <cdk-virtual-scroll-viewport
+      itemSize="50"
+      class="viewport">
+
+      <div
+        class="table-row"
+        *cdkVirtualFor="let item of filteredHistory">
+
+        <!-- Formatted Date -->
+        <div>{{ item.date | date:'dd/MM/yyyy HH:mm' }}</div>
+
+        <!-- Task -->
+        <div>{{ item.task }}</div>
+
+        <!-- Status -->
+        <div class="status">{{ item.status }}</div>
+
+      </div>
+
+    </cdk-virtual-scroll-viewport>
+
+    <!-- Clear History Button -->
+    <div class="clear-section">
+      <button class="clear-btn" (click)="clearAllHistory()">
+        Clear All History
+      </button>
+    </div>
+
+  </div>
+
+</div>

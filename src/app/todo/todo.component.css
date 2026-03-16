@@ -1,0 +1,152 @@
+/* Page background */
+body{
+  margin:0;
+  font-family: Arial, Helvetica, sans-serif;
+  background:#f2f4f8;
+}
+
+/* Main container */
+.todo-container{
+  width:700px;
+  margin:40px auto;
+  padding:30px;
+  background:#fff;
+  border-radius:10px;
+  box-shadow:0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* Title */
+.title{
+  text-align:center;
+  margin-bottom:20px;
+}
+
+/* Add task section */
+.add-task{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  margin-bottom:15px;
+}
+
+.add-task input{
+  width:250px;
+  padding:8px;
+  border-radius:6px;
+  border:1px solid #ccc;
+}
+
+/* Buttons */
+button{
+  padding:8px 15px;
+  border:none;
+  background:#1976d2;
+  color:white;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#1257a8;
+}
+
+/* History button section */
+.history-container{
+  text-align:center;
+  margin:15px 0 20px;
+}
+
+.history-btn{
+  background:#28a745;
+}
+
+.history-btn:hover{
+  background:#218838;
+}
+
+/* Tabs */
+.task-buttons{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  margin-bottom:20px;
+}
+
+.tab-btn{
+  padding:8px 16px;
+  border:none;
+  background:#e9ecef;
+  border-radius:5px;
+  cursor:pointer;
+  font-weight:600;
+  transition:0.3s;
+}
+
+.tab-btn.active{
+  background:#007bff;
+  color:white;
+}
+
+/* Badge counters */
+.badge{
+  background:#ff4757;
+  color:white;
+  border-radius:50px;
+  padding:2px 8px;
+  font-size:12px;
+  margin-left:6px;
+}
+
+.completed-badge{
+  background:#2ed573;
+}
+
+/* Table card */
+.table-card{
+  background:#f8f8f8;
+  padding:20px;
+  border-radius:8px;
+  border:1px solid #ddd;
+}
+
+/* Tables */
+table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+th{
+  background:#1976d2;
+  color:white;
+  padding:10px;
+}
+
+td{
+  padding:10px;
+  border-bottom:1px solid #ddd;
+}
+
+/* Completed task style */
+.done{
+  text-decoration:line-through;
+  color:gray;
+}
+
+/* Delete button */
+.delete-btn{
+  background:#e53935;
+  color:white;
+  border:none;
+  padding:5px 10px;
+  border-radius:5px;
+  cursor:pointer;
+}
+
+.delete-btn:hover{
+  background:#c62828;
+}
+
+/* Empty message */
+.empty{
+  color:#888;
+}
